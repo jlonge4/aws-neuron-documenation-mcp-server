@@ -7,7 +7,8 @@ name = "aws-neuron-documentation-mcp-server"
 version = "0.1.0"
 description = "MCP server for AWS Neuron documentation search and retrieval"
 authors = [
-    {name = "John Gray", email = "grayjh@amazon.com"}
+    {name = "John Gray", email = "grayjh@amazon.com"},
+    {name = "Josh Longenecker", email = "jlonge4@amazon.com"}
 ]
 dependencies = [
     "fastmcp>=0.5.0",
@@ -18,7 +19,8 @@ dependencies = [
     "chroma-haystack>=3.3.0",
     "requests>=2.32.0",
     "pypdf>=4.0.0",
-    "nltk>=3.8.0"
+    "nltk>=3.8.0",
+    "bs4==0.0.2"
 ]
 requires-python = ">=3.10"
 
