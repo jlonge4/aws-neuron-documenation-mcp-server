@@ -137,13 +137,39 @@ python -m aws_neuron_documentation_mcp_server.server
    venv\Scripts\activate.bat  # Windows
    ```
 
-3. **Index the documentation (first time only):**
+3. **Pre-index the documentation (recommended):**
    ```bash
-   python test_server.py
+   python index_docs.py
    ```
-   This will download and index ~205 AWS Neuron documentation pages into a local ChromaDB.
+   This will download and index the AWS Neuron documentation PDF into a local ChromaDB.
+   
+   **Options:**
+   - `python index_docs.py` - Index if database is empty
+   - `python index_docs.py --force` - Force re-indexing (replaces existing data)
+   - `python index_docs.py --check` - Check current database status
 
 4. **Use with your MCP client** - the database will be ready for fast semantic searches!
+
+## Pre-indexing Utility
+
+The `index_docs.py` script allows you to populate the database before using the MCP server, avoiding wait times during actual usage:
+
+```bash
+# Check if database is already populated
+python index_docs.py --check
+
+# Index documentation (only if empty)
+python index_docs.py
+
+# Force re-indexing (replaces existing data)
+python index_docs.py --force
+```
+
+**Benefits:**
+- ⚡ No waiting during MCP client usage
+- 🔄 Can be run periodically to refresh documentation
+- 📊 Status checking to see current database state
+- 🛡️ Safe by default (won't overwrite existing data unless `--force` is used)
 
 ## Examples
 
